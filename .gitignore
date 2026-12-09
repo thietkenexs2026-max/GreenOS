@@ -9,6 +9,9 @@ node_modules/
 *.png
 !phiphi-chat.png
 !output_images/*.png
+!anh-mau/**
+!anh-mau/gx/cat-3d/*.png
+!brand/**
 *.bak
 *.zip
 *.txt

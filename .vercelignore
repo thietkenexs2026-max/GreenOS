@@ -15,6 +15,9 @@ node_modules/
 !output_images/**
 !output_images/*.png
 !output_images/*.webp
+!anh-mau/**
+!anh-mau/gx/cat-3d/*.png
+!brand/**
 audit_screens/
 assets/
 GFKey/

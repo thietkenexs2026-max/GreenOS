@@ -84,6 +84,18 @@
       "destination": "/consumer-prototype.html"
     },
     {
+      "source": "/cho-xanh",
+      "destination": "/home-preview-a.html"
+    },
+    {
+      "source": "/gvos",
+      "destination": "/home-preview-a.html"
+    },
+    {
+      "source": "/gxanh-v2",
+      "destination": "/home-preview-a.html"
+    },
+    {
       "source": "/bao-cao-tuan",
       "destination": "/SHEET_BAO_CAO_TUAN_HOANG.html"
     }

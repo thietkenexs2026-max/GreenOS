@@ -4349,8 +4349,8 @@
         bankBin: '970407',
         bankDisplay: 'Techcombank',
         bankFull: 'Techcombank (970407)',
-        accountNo: '28056668888',
-        accountNoDisplay: '2805 666 8888',
+        accountNo: '280566668888',
+        accountNoDisplay: '2805 6666 8888',
         accountName: 'Tự tra cứu NAPAS 24/7',
       };
 
@@ -4751,7 +4751,7 @@
             <div class="live-webhook-bar">
               <div style="display:flex;align-items:center;gap:8px;min-width:0">
                 <span class="live-dot"></span>
-                <span class="clamp-1" style="font-weight:500">Đích: TCB 28056668888 - ${vnd(pkg.amt)}</span>
+                <span class="clamp-1" style="font-weight:500">Đích: ${RECEIVING_BANK.bankShort} ${RECEIVING_BANK.accountNo} - ${vnd(pkg.amt)}</span>
               </div>
               <button type="button" class="copy-inline-pill" onclick="state.topupStep='select'; state.topupQrActive=false; renderSubScreen()">Đổi gói</button>
             </div>
@@ -4769,7 +4769,7 @@
               state.topupWaitingReturn
                 ? `<div class="sub-card" style="background:#fffbeb;border-color:#f59e0b;gap:8px">
                      <div style="font-size:13px;font-weight:600;color:#92400e">Đã gửi lệnh mở ${bank.appTitle}</div>
-                     <div style="font-size:12px;color:#78350f">Sau khi xác nhận chuyển trong App ${bank.name} tới Techcombank 28056668888, bấm nút dưới để test nhận Webhook cộng điểm:</div>
+                     <div style="font-size:12px;color:#78350f">Sau khi xác nhận chuyển trong App ${bank.name} tới ${RECEIVING_BANK.bankDisplay} ${RECEIVING_BANK.accountNo}, bấm nút dưới để test nhận Webhook cộng điểm:</div>
                      <button type="button" class="cta-main" style="height:40px" onclick="confirmTopupTransfer('${bank.name} (Deeplink)')">Giả lập Ngân hàng báo tiền đã về ✓</button>
                    </div>`
                 : ''
@@ -4780,7 +4780,7 @@
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                   <div style="min-width:0">
                     <h2 style="margin:0;font-size:15.5px;font-weight:600">1. Chọn App Ngân hàng của bạn</h2>
-                    <div style="font-size:12px;color:rgb(var(--c-fg-muted));margin-top:2px">Chuyển sang Techcombank 2805 666 8888</div>
+                    <div style="font-size:12px;color:rgb(var(--c-fg-muted));margin-top:2px">Chuyển sang ${RECEIVING_BANK.bankDisplay} ${RECEIVING_BANK.accountNoDisplay}</div>
                   </div>
                   <span class="service-tag" style="flex-shrink:0">1 chạm</span>
                 </div>
@@ -4814,7 +4814,7 @@
                 ${
                   bank.autofill
                     ? `<div style="padding:9px 11px;border-radius:10px;background:#dcfce7;border:1px solid #86efac;color:#166534;font-size:12px;line-height:1.4">
-                         <strong>✓ Hỗ trợ nhảy thẳng màn chuyển tiền:</strong> ${bank.appTitle} sẽ tự điền sẵn <strong>Techcombank - 28056668888 - ${vnd(pkg.amt)}</strong>.
+                         <strong>✓ Hỗ trợ nhảy thẳng màn chuyển tiền:</strong> ${bank.appTitle} sẽ tự điền sẵn <strong>${RECEIVING_BANK.bankDisplay} - ${RECEIVING_BANK.accountNo} - ${vnd(pkg.amt)}</strong>.
                        </div>`
                     : `<div style="padding:9px 11px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:12px;line-height:1.4">
                          <strong>Lưu ý với ${bank.name}:</strong> App này chặn tự điền từ web ngoài (bấm vào chỉ mở trang chủ App). Hãy bấm <strong>Lưu ảnh QR (.PNG)</strong> trước → vào ${bank.name} chọn <strong>Quét QR → Chọn ảnh</strong> là điền đủ 100%.

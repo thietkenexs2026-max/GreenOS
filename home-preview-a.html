@@ -4384,9 +4384,10 @@
       function buildVietQrDeeplink(appId, amountVnd, memo) {
         if (appId === 'msb') {
           if (/Android/i.test(navigator.userAgent || '')) {
-            return 'intent://#Intent;package=vn.com.msb.smartBanking;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dvn.com.msb.smartBanking;end';
+            return 'intent://#Intent;package=vn.com.msb.smartBanking;S.browser_fallback_url=https%3A%2F%2Fmbank.onelink.me%2FlK5E%2Fmsb;end';
           }
-          return '';
+          /* Official MSB mBank iOS Universal Link (/lK5E/* -> 33A556SA84.com.msb.mobileBanking) */
+          return 'https://mbank.onelink.me/lK5E/msb';
         }
         const returnUrl = window.location.origin + window.location.pathname + '?flow=topup&paid=1';
         const ba = `${RECEIVING_BANK.accountNo}@${RECEIVING_BANK.bankId}`;
@@ -4635,7 +4636,7 @@
               ${
                 dlUrl
                   ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:2px;font-size:11.5px;color:#6b7280">
-                       <span>Link chuẩn: ${bank.noVietQrDl ? 'Android Intent MSB' : 'dl.vietqr.io/pay?app=' + bank.id}</span>
+                       <span>Link chuẩn: ${bank.noVietQrDl ? 'mbank.onelink.me/lK5E/msb' : 'dl.vietqr.io/pay?app=' + bank.id}</span>
                        <a href="${dlUrl}" target="_blank" rel="noreferrer" style="color:${bank.color};font-weight:600;text-decoration:none;white-space:nowrap">Mở link thật ↗</a>
                      </div>`
                   : `<div style="padding-top:2px;font-size:11.5px;color:#6b7280;text-align:center">MSB mBank hỗ trợ quét nhanh ảnh VietQR chuẩn NAPAS 247</div>`

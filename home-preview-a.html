@@ -4344,14 +4344,14 @@
       ];
 
       const RECEIVING_BANK = {
-        bankId: 'tcb',
-        bankShort: 'TCB',
-        bankBin: '970407',
-        bankDisplay: 'Techcombank',
-        bankFull: 'Techcombank (970407)',
-        accountNo: '280566668888',
-        accountNoDisplay: '2805 6666 8888',
-        accountName: 'Tự tra cứu NAPAS 24/7',
+        bankId: 'msb',
+        bankShort: 'MSB',
+        bankBin: '970426',
+        bankDisplay: 'MSB',
+        bankFull: 'MSB - Ngân hàng Hàng Hải',
+        accountNo: '2728051999',
+        accountNoDisplay: '2728051999',
+        accountName: 'NGUYEN DUC HOANG',
       };
 
       /* Official VietQR Deeplink Bank Apps (5 autofill=1 apps placed first + MSB right in top 8) */
@@ -4396,6 +4396,7 @@
           `&ba=${ba}` +
           `&am=${amountVnd}` +
           `&tn=${encodeURIComponent(memo)}` +
+          `&bn=${encodeURIComponent(RECEIVING_BANK.accountName)}` +
           `&url=${encodeURIComponent(returnUrl)}`
         );
       }
@@ -4404,7 +4405,8 @@
         return (
           `https://img.vietqr.io/image/${RECEIVING_BANK.bankShort}-${RECEIVING_BANK.accountNo}-qr_only.png` +
           `?amount=${amountVnd}` +
-          `&addInfo=${encodeURIComponent(memo)}`
+          `&addInfo=${encodeURIComponent(memo)}` +
+          `&accountName=${encodeURIComponent(RECEIVING_BANK.accountName)}`
         );
       }
 
@@ -4451,7 +4453,7 @@
           ctx.fillText('CHỢ XANH - CHUYỂN KHOẢN NAPAS 247', 480, 74);
           ctx.fillStyle = '#111827';
           ctx.font = '600 30px sans-serif';
-          ctx.fillText(`${RECEIVING_BANK.bankDisplay} - STK: ${RECEIVING_BANK.accountNo}`, 480, 122);
+          ctx.fillText(`${RECEIVING_BANK.bankDisplay} - ${RECEIVING_BANK.accountName} - ${RECEIVING_BANK.accountNo}`, 480, 122);
           ctx.drawImage(img, 120, 156, 720, 720);
           URL.revokeObjectURL(blobUrl);
           ctx.fillStyle = '#15803D';
@@ -4462,7 +4464,7 @@
           ctx.fillText(`Nội dung: ${memo}`, 480, 996);
 
           const pngBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-          const fileName = `VietQR-TCB-${RECEIVING_BANK.accountNo}-${pkg.amt}.png`;
+          const fileName = `VietQR-${RECEIVING_BANK.bankShort}-${RECEIVING_BANK.accountNo}-${pkg.amt}.png`;
           const pngFile = new File([pngBlob], fileName, { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [pngFile] }) && isRealMobileHandset()) {
             await navigator.share({

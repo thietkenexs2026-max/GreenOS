@@ -2535,6 +2535,7 @@
         topupStep: 'select',
         topupBankId: 'mb',
         topupShowAllBanks: false,
+        topupQrSaved: false,
         topupSimState: 'ready',
         topupWaitingReturn: false,
         topupReceipt: null,
@@ -4422,15 +4423,38 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(String(val)).catch(() => {});
         }
-        showToast('Đã sao chép ' + label);
+        if (label) showToast('Đã sao chép ' + label);
       }
 
-      async function downloadVietQrQuick() {
-        const pkg = TOPUP_PKGS[state.topupPkgIdx] || TOPUP_PKGS[0];
-        const memo = getTopupTransferMemo(pkg);
+      const qrPngCache = {
+        key: '',
+        dataUrl: '',
+        file: null,
+        promise: null,
+      };
+
+      function buildQrCacheKey(amt, memo) {
+        return `${RECEIVING_BANK.bankShort}|${RECEIVING_BANK.accountNo}|${amt}|${memo}`;
+      }
+
+      function ensureVietQrPngReady(pkg, memo) {
+        const key = buildQrCacheKey(pkg.amt, memo);
+        if (qrPngCache.key === key && qrPngCache.file && qrPngCache.dataUrl) {
+          const liveImg = document.getElementById('liveVietQrImg');
+          if (liveImg && liveImg.getAttribute('data-png-key') !== key) {
+            liveImg.src = qrPngCache.dataUrl;
+            liveImg.setAttribute('data-png-key', key);
+          }
+          return Promise.resolve(qrPngCache);
+        }
+        if (qrPngCache.key === key && qrPngCache.promise) return qrPngCache.promise;
+
+        qrPngCache.key = key;
+        qrPngCache.file = null;
+        qrPngCache.dataUrl = '';
         const qrUrl = buildVietQrImageUrl(pkg.amt, memo);
-        try {
-          showToast('Đang tạo ảnh PNG mã QR...');
+
+        qrPngCache.promise = (async () => {
           const res = await fetch(qrUrl);
           const svgText = await res.text();
           const svgBlob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
@@ -4463,29 +4487,75 @@
           ctx.font = '600 28px sans-serif';
           ctx.fillText(`Nội dung: ${memo}`, 480, 996);
 
+          const dataUrl = canvas.toDataURL('image/png');
           const pngBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
           const fileName = `VietQR-${RECEIVING_BANK.bankShort}-${RECEIVING_BANK.accountNo}-${pkg.amt}.png`;
           const pngFile = new File([pngBlob], fileName, { type: 'image/png' });
-          if (navigator.canShare && navigator.canShare({ files: [pngFile] }) && isRealMobileHandset()) {
+
+          if (qrPngCache.key === key) {
+            qrPngCache.dataUrl = dataUrl;
+            qrPngCache.file = pngFile;
+            const liveImg = document.getElementById('liveVietQrImg');
+            if (liveImg) {
+              liveImg.src = dataUrl;
+              liveImg.setAttribute('data-png-key', key);
+            }
+          }
+          return qrPngCache;
+        })().catch(() => null);
+
+        return qrPngCache.promise;
+      }
+
+      async function downloadVietQrQuick(markStepDone) {
+        const pkg = TOPUP_PKGS[state.topupPkgIdx] || TOPUP_PKGS[0];
+        const memo = getTopupTransferMemo(pkg);
+        const key = buildQrCacheKey(pkg.amt, memo);
+        copyTextFast(RECEIVING_BANK.accountNo, '');
+
+        if (markStepDone) {
+          state.topupQrSaved = true;
+          renderSubScreen();
+        }
+
+        try {
+          /* Fast synchronous path on iPhone/Android when PNG is already pre-cached in RAM (preserves User Gesture!) */
+          if (qrPngCache.key === key && qrPngCache.file) {
+            if (navigator.canShare && navigator.canShare({ files: [qrPngCache.file] }) && isRealMobileHandset()) {
+              await navigator.share({
+                files: [qrPngCache.file],
+                title: 'Mã VietQR Chợ Xanh',
+              });
+              showToast('Đã mở bảng lưu ảnh - bấm Bước 2 để mở App Ngân hàng!');
+              return;
+            }
+          }
+
+          showToast('Đang chuẩn bị ảnh PNG mã QR...');
+          const ready = await ensureVietQrPngReady(pkg, memo);
+          if (!ready || !ready.file) throw new Error('qr_not_ready');
+
+          if (navigator.canShare && navigator.canShare({ files: [ready.file] }) && isRealMobileHandset()) {
             await navigator.share({
-              files: [pngFile],
+              files: [ready.file],
               title: 'Mã VietQR Chợ Xanh',
             });
-            showToast('Chọn Lưu hình ảnh (Save Image) rồi mở App Bank quét ảnh');
+            showToast('Chọn Lưu hình ảnh (Save Image) rồi bấm Bước 2 mở App!');
             return;
           }
-          const dl = URL.createObjectURL(pngBlob);
+
           const a = document.createElement('a');
-          a.href = dl;
-          a.download = fileName;
+          a.href = ready.dataUrl;
+          a.download = ready.file.name;
           document.body.appendChild(a);
           a.click();
           a.remove();
-          setTimeout(() => URL.revokeObjectURL(dl), 3000);
-          showToast('Đã tải ảnh PNG mã QR về máy');
+          showToast(markStepDone ? 'Đã lưu ảnh QR & chép STK - bấm Bước 2 để mở App!' : 'Đã tải ảnh PNG mã QR về máy');
         } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          const qrUrl = buildVietQrImageUrl(pkg.amt, memo);
           window.open(qrUrl, '_blank', 'noopener,noreferrer');
-          showToast('Đã mở mã QR');
+          showToast('Nhấn giữ vào ảnh QR để Lưu vào Ảnh');
         }
       }
 
@@ -4496,8 +4566,9 @@
       }
 
       function handleRealMobileLinkTap() {
+        copyTextFast(RECEIVING_BANK.accountNo, '');
         state.topupWaitingReturn = true;
-        setTimeout(() => renderSubScreen(), 150);
+        setTimeout(() => renderSubScreen(), 180);
       }
 
       function openBankSimulator() {
@@ -4750,6 +4821,90 @@
           const shownBanks = state.topupShowAllBanks ? VIETQR_BANKS : VIETQR_BANKS.slice(0, 8);
           const dlUrl = buildVietQrDeeplink(bank.id, pkg.amt, memo);
           const onMobileDevice = isRealMobileHandset();
+          const cacheKey = buildQrCacheKey(pkg.amt, memo);
+          const displayQrSrc = qrPngCache.key === cacheKey && qrPngCache.dataUrl ? qrPngCache.dataUrl : qrImgUrl;
+          setTimeout(() => ensureVietQrPngReady(pkg, memo), 15);
+
+          let actionZoneHtml = '';
+          if (bank.autofill) {
+            actionZoneHtml = `
+              <div style="padding:9px 11px;border-radius:10px;background:#dcfce7;border:1px solid #86efac;color:#166534;font-size:12px;line-height:1.4">
+                <strong>✓ Nhảy thẳng màn chuyển tiền:</strong> ${bank.appTitle} tự điền sẵn <strong>${RECEIVING_BANK.bankDisplay} - ${RECEIVING_BANK.accountNo} - ${vnd(pkg.amt)}</strong>.
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;padding-top:2px">
+                ${
+                  onMobileDevice
+                    ? `<a
+                         href="${dlUrl}"
+                         onclick="handleRealMobileLinkTap()"
+                         class="cta-main"
+                         style="background:${bank.color};height:48px;text-decoration:none;display:flex;align-items:center;justify-content:center"
+                       >
+                         Mở ${bank.appTitle} - Chuyển ${vnd(pkg.amt)}
+                       </a>`
+                    : `<button type="button" class="cta-main" style="background:${bank.color};height:48px" onclick="openBankSimulator()">
+                         Mở ${bank.appTitle} - Chuyển ${vnd(pkg.amt)}
+                       </button>`
+                }
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                  <button type="button" class="aisle-more" style="height:38px;justify-content:center;background:rgb(var(--c-accent-soft));color:rgb(var(--c-accent-text))" onclick="downloadVietQrQuick(false)">
+                    Lưu ảnh QR (.PNG)
+                  </button>
+                  <button type="button" class="aisle-more" style="height:38px;justify-content:center" onclick="openBankSimulator()">
+                    Xem màn App mẫu
+                  </button>
+                </div>
+              </div>
+            `;
+          } else {
+            const step1Done = !!state.topupQrSaved;
+            const openBtnSolid = step1Done;
+            const step2BtnHtml = onMobileDevice
+              ? `<a
+                   href="${dlUrl}"
+                   onclick="handleRealMobileLinkTap()"
+                   class="cta-main"
+                   style="${openBtnSolid ? `background:${bank.color};color:#ffffff` : `background:#ffffff;color:${bank.color};border:1.5px solid ${bank.color}`};height:48px;text-decoration:none;display:flex;align-items:center;justify-content:center"
+                 >
+                   Bước 2: Mở ${bank.appTitle} quét ảnh ↗
+                 </a>`
+              : `<button
+                   type="button"
+                   class="cta-main"
+                   style="${openBtnSolid ? `background:${bank.color};color:#ffffff` : `background:#ffffff;color:${bank.color};border:1.5px solid ${bank.color}`};height:48px"
+                   onclick="openBankSimulator()"
+                 >
+                   Bước 2: Mở ${bank.appTitle} quét ảnh ↗
+                 </button>`;
+
+            actionZoneHtml = `
+              <div style="padding:10px 11px;border-radius:11px;background:${step1Done ? '#dcfce7' : '#fff7ed'};border:1px solid ${step1Done ? '#86efac' : '#fdba74'};color:${step1Done ? '#166534' : '#9a3412'};font-size:12px;line-height:1.42;display:flex;flex-direction:column;gap:4px">
+                <div><strong>${step1Done ? '✓ Đã xong Bước 1 (Đã lưu QR & chép STK)' : `Chế độ 2 chạm nhanh cho ${bank.name}`}</strong></div>
+                <div>${step1Done ? `Bấm nút Bước 2 bên dưới → vào ${bank.name} bấm icon Quét QR → Chọn ảnh đầu tiên trong thư viện là điền sẵn 100%!` : `Vì ${bank.name} khóa link tự điền ngoài, bạn bấm Bước 1 lưu ảnh QR (0.5s) rồi bấm Bước 2 mở ${bank.name} chọn ảnh vừa lưu:`}</div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:8px;padding-top:2px">
+                ${
+                  step1Done
+                    ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;border-radius:10px;background:rgb(var(--c-surface-sunken));font-size:12px">
+                         <span style="color:#15803d;font-weight:600">✓ Bước 1: Đã lưu QR & chép ${RECEIVING_BANK.accountNo}</span>
+                         <button type="button" class="copy-inline-pill" onclick="downloadVietQrQuick(true)">Lưu lại</button>
+                       </div>`
+                    : `<button type="button" class="cta-main" style="background:${bank.color};height:48px" onclick="downloadVietQrQuick(true)">
+                         Bước 1: Lưu ảnh QR vào máy (1 chạm)
+                       </button>`
+                }
+
+                ${step2BtnHtml}
+
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:9px;background:rgb(var(--c-surface-sunken));font-size:11.5px;color:rgb(var(--c-fg-muted))">
+                  <span>Thao tác trong ${bank.name}:</span>
+                  <strong style="color:rgb(var(--c-fg))">Quét QR → Thư viện ảnh → Chuyển</strong>
+                </div>
+              </div>
+            `;
+          }
+
           return `
             <div class="live-webhook-bar">
               <div style="display:flex;align-items:center;gap:8px;min-width:0">
@@ -4763,7 +4918,7 @@
               ${TOPUP_PKGS.slice(0, 4)
                 .map((k, idx) => {
                   const active = idx === state.topupPkgIdx;
-                  return `<button type="button" onclick="state.topupPkgIdx=${idx}; renderSubScreen()" style="height:30px;padding:0 6px;border-radius:999px;font-size:11.5px;font-weight:500;min-width:0 !important;border:1px solid ${active ? 'rgb(var(--c-accent))' : 'rgb(var(--c-line)/0.28)'};background:${active ? 'rgb(var(--c-accent))' : '#ffffff'};color:${active ? '#ffffff' : 'rgb(var(--c-fg))'}">${vnd(k.amt)}</button>`;
+                  return `<button type="button" onclick="state.topupPkgIdx=${idx}; state.topupQrSaved=false; renderSubScreen()" style="height:30px;padding:0 6px;border-radius:999px;font-size:11.5px;font-weight:500;min-width:0 !important;border:1px solid ${active ? 'rgb(var(--c-accent))' : 'rgb(var(--c-line)/0.28)'};background:${active ? 'rgb(var(--c-accent))' : '#ffffff'};color:${active ? '#ffffff' : 'rgb(var(--c-fg))'}">${vnd(k.amt)}</button>`;
                 })
                 .join('')}
             </div>
@@ -4773,7 +4928,7 @@
                 ? `<div class="sub-card" style="background:#fffbeb;border-color:#f59e0b;gap:8px">
                      <div style="font-size:13px;font-weight:600;color:#92400e">Đã gửi lệnh mở ${bank.appTitle}</div>
                      <div style="font-size:12px;color:#78350f">Sau khi xác nhận chuyển trong App ${bank.name} tới ${RECEIVING_BANK.bankDisplay} ${RECEIVING_BANK.accountNo}, bấm nút dưới để test nhận Webhook cộng điểm:</div>
-                     <button type="button" class="cta-main" style="height:40px" onclick="confirmTopupTransfer('${bank.name} (Deeplink)')">Giả lập Ngân hàng báo tiền đã về ✓</button>
+                     <button type="button" class="cta-main" style="height:40px" onclick="confirmTopupTransfer('${bank.name} (Quét QR nhanh)')">Giả lập Ngân hàng báo tiền đã về ✓</button>
                    </div>`
                 : ''
             }
@@ -4783,9 +4938,9 @@
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                   <div style="min-width:0">
                     <h2 style="margin:0;font-size:15.5px;font-weight:600">1. Chọn App Ngân hàng của bạn</h2>
-                    <div style="font-size:12px;color:rgb(var(--c-fg-muted));margin-top:2px">Chuyển sang ${RECEIVING_BANK.bankDisplay} ${RECEIVING_BANK.accountNoDisplay}</div>
+                    <div style="font-size:12px;color:rgb(var(--c-fg-muted));margin-top:2px">Đích: ${RECEIVING_BANK.bankDisplay} - ${RECEIVING_BANK.accountName}</div>
                   </div>
-                  <span class="service-tag" style="flex-shrink:0">1 chạm</span>
+                  <span class="service-tag" style="flex-shrink:0">${bank.autofill ? '1 chạm' : '2 chạm QR'}</span>
                 </div>
 
                 <div class="bank-app-grid">
@@ -4799,7 +4954,7 @@
                             <img src="${b.logo}" alt="${b.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='${b.short}'" />
                           </span>
                           <span class="bank-app-name">${b.tileLabel || b.name}</span>
-                          <span class="bank-app-tag ${b.autofill ? 'af' : 'qr'}">${b.autofill ? 'Tự điền' : 'Mở QR'}</span>
+                          <span class="bank-app-tag ${b.autofill ? 'af' : 'qr'}">${b.autofill ? 'Tự điền' : 'Quét ảnh'}</span>
                         </button>
                       `;
                     })
@@ -4814,61 +4969,25 @@
                   ${state.topupShowAllBanks ? 'Thu gọn danh sách ngân hàng ▲' : `Xem thêm ${VIETQR_BANKS.length - 8} ngân hàng khác ▼`}
                 </button>
 
-                ${
-                  bank.autofill
-                    ? `<div style="padding:9px 11px;border-radius:10px;background:#dcfce7;border:1px solid #86efac;color:#166534;font-size:12px;line-height:1.4">
-                         <strong>✓ Hỗ trợ nhảy thẳng màn chuyển tiền:</strong> ${bank.appTitle} sẽ tự điền sẵn <strong>${RECEIVING_BANK.bankDisplay} - ${RECEIVING_BANK.accountNo} - ${vnd(pkg.amt)}</strong>.
-                       </div>`
-                    : `<div style="padding:9px 11px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:12px;line-height:1.4">
-                         <strong>Lưu ý với ${bank.name}:</strong> App này chặn tự điền từ web ngoài (bấm vào chỉ mở trang chủ App). Hãy bấm <strong>Lưu ảnh QR (.PNG)</strong> trước → vào ${bank.name} chọn <strong>Quét QR → Chọn ảnh</strong> là điền đủ 100%.
-                       </div>`
-                }
-
-                <div style="display:flex;flex-direction:column;gap:8px;padding-top:2px">
-                  ${
-                    onMobileDevice && dlUrl
-                      ? `<a
-                           href="${dlUrl}"
-                           onclick="handleRealMobileLinkTap()"
-                           class="cta-main"
-                           style="background:${bank.color};height:48px;text-decoration:none;display:flex;align-items:center;justify-content:center"
-                         >
-                           Mở ${bank.appTitle} - Chuyển ${vnd(pkg.amt)}
-                         </a>`
-                      : onMobileDevice && !dlUrl
-                        ? `<button type="button" class="cta-main" style="background:${bank.color};height:48px" onclick="downloadVietQrQuick()">
-                             Lưu QR (.PNG) - Quét bằng ${bank.appTitle}
-                           </button>`
-                        : `<button type="button" class="cta-main" style="background:${bank.color};height:48px" onclick="openBankSimulator()">
-                             Mở ${bank.appTitle} - Chuyển ${vnd(pkg.amt)}
-                           </button>`
-                  }
-
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                    <button type="button" class="aisle-more" style="height:38px;justify-content:center;background:rgb(var(--c-accent-soft));color:rgb(var(--c-accent-text))" onclick="downloadVietQrQuick()">
-                      Lưu ảnh QR (.PNG)
-                    </button>
-                    <button type="button" class="aisle-more" style="height:38px;justify-content:center" onclick="openBankSimulator()">
-                      Xem màn App mẫu
-                    </button>
-                  </div>
-                </div>
+                ${actionZoneHtml}
               </div>
 
               <div class="sub-card">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-                  <h3 style="margin:0;font-size:14.5px;font-weight:600">2. Hoặc quét mã VietQR động</h3>
+                  <h3 style="margin:0;font-size:14.5px;font-weight:600">2. Ảnh VietQR động (.PNG)</h3>
                   <span style="font-size:11.5px;font-weight:600;color:rgb(var(--c-accent-text))">NAPAS 247</span>
                 </div>
 
                 <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border-radius:14px;border:1.5px solid rgb(var(--c-accent)/0.4);background:#ffffff">
                   <img
-                    src="${qrImgUrl}"
+                    id="liveVietQrImg"
+                    src="${displayQrSrc}"
+                    data-png-key="${qrPngCache.key === cacheKey && qrPngCache.dataUrl ? cacheKey : ''}"
                     alt="Mã VietQR động ${vnd(pkg.amt)}"
-                    style="width:168px;height:168px;object-fit:contain;border-radius:8px"
+                    style="width:200px;height:232px;object-fit:contain;border-radius:8px"
                   />
                   <div style="font-size:12px;color:rgb(var(--c-fg-muted));text-align:center">
-                    Quét bằng bất kỳ App Ngân hàng / Ví điện tử nào cũng tự nhận đúng <strong>${vnd(pkg.amt)}</strong>
+                    Có thể <strong>nhấn giữ trực tiếp vào ảnh QR</strong> để Lưu vào Ảnh hoặc quét từ máy khác
                   </div>
                 </div>
 

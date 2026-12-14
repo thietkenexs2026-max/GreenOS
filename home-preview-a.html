@@ -4354,13 +4354,14 @@
         accountName: 'Tự tra cứu NAPAS 24/7',
       };
 
-      /* Official VietQR Deeplink Bank Apps (5 autofill=1 apps placed first) */
+      /* Official VietQR Deeplink Bank Apps (5 autofill=1 apps placed first + MSB right in top 8) */
       const VIETQR_BANKS = [
         { id: 'mb', name: 'MB Bank', appTitle: 'App MB Bank', short: 'MB', color: '#141ED2', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/mb-ios.webp' },
         { id: 'icb', name: 'VietinBank', appTitle: 'VietinBank iPay', short: 'CTG', color: '#005993', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/icb-ios.webp' },
         { id: 'bidv', name: 'BIDV', appTitle: 'BIDV SmartBanking', short: 'BIDV', color: '#006B68', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/bidv-ios.webp' },
         { id: 'acb', name: 'ACB', appTitle: 'ACB ONE', short: 'ACB', color: '#004B9B', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/acb-ios.webp' },
         { id: 'ocb', name: 'OCB', appTitle: 'OCB OMNI', short: 'OCB', color: '#00843D', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/ocb-ios.webp' },
+        { id: 'msb', name: 'MSB', appTitle: 'MSB mBank', short: 'MSB', color: '#EA5323', autofill: false, noVietQrDl: true, logo: 'https://cdn.vietqr.io/bank-assets/round/970426.png' },
         { id: 'tcb', name: 'Techcombank', tileLabel: 'Techcom', appTitle: 'Techcombank', short: 'TCB', color: '#D71920', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/tcb-ios.webp' },
         { id: 'vcb', name: 'Vietcombank', tileLabel: 'VCB', appTitle: 'VCB Digibank', short: 'VCB', color: '#007A33', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/vcb-ios.webp' },
         { id: 'vpb', name: 'VPBank', appTitle: 'VPBank NEO', short: 'VPB', color: '#008B45', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/vpb-ios.webp' },
@@ -4381,6 +4382,12 @@
       }
 
       function buildVietQrDeeplink(appId, amountVnd, memo) {
+        if (appId === 'msb') {
+          if (/Android/i.test(navigator.userAgent || '')) {
+            return 'intent://#Intent;package=vn.com.msb.smartBanking;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dvn.com.msb.smartBanking;end';
+          }
+          return '';
+        }
         const returnUrl = window.location.origin + window.location.pathname + '?flow=topup&paid=1';
         const ba = `${RECEIVING_BANK.accountNo}@${RECEIVING_BANK.bankId}`;
         return (
@@ -4625,10 +4632,14 @@
 
             <div class="bank-sim-body">
               ${bodyHtml}
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:2px;font-size:11.5px;color:#6b7280">
-                <span>Link chuẩn: dl.vietqr.io/pay?app=${bank.id}</span>
-                <a href="${dlUrl}" target="_blank" rel="noreferrer" style="color:${bank.color};font-weight:600;text-decoration:none;white-space:nowrap">Mở link thật ↗</a>
-              </div>
+              ${
+                dlUrl
+                  ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:2px;font-size:11.5px;color:#6b7280">
+                       <span>Link chuẩn: ${bank.noVietQrDl ? 'Android Intent MSB' : 'dl.vietqr.io/pay?app=' + bank.id}</span>
+                       <a href="${dlUrl}" target="_blank" rel="noreferrer" style="color:${bank.color};font-weight:600;text-decoration:none;white-space:nowrap">Mở link thật ↗</a>
+                     </div>`
+                  : `<div style="padding-top:2px;font-size:11.5px;color:#6b7280;text-align:center">MSB mBank hỗ trợ quét nhanh ảnh VietQR chuẩn NAPAS 247</div>`
+              }
             </div>
           </div>
         `;
@@ -4812,7 +4823,7 @@
 
                 <div style="display:flex;flex-direction:column;gap:8px;padding-top:2px">
                   ${
-                    onMobileDevice
+                    onMobileDevice && dlUrl
                       ? `<a
                            href="${dlUrl}"
                            onclick="handleRealMobileLinkTap()"
@@ -4821,9 +4832,13 @@
                          >
                            Mở ${bank.appTitle} - Chuyển ${vnd(pkg.amt)}
                          </a>`
-                      : `<button type="button" class="cta-main" style="background:${bank.color};height:48px" onclick="openBankSimulator()">
-                           Mở ${bank.appTitle} - Chuyển ${vnd(pkg.amt)}
-                         </button>`
+                      : onMobileDevice && !dlUrl
+                        ? `<button type="button" class="cta-main" style="background:${bank.color};height:48px" onclick="downloadVietQrQuick()">
+                             Lưu QR (.PNG) - Quét bằng ${bank.appTitle}
+                           </button>`
+                        : `<button type="button" class="cta-main" style="background:${bank.color};height:48px" onclick="openBankSimulator()">
+                             Mở ${bank.appTitle} - Chuyển ${vnd(pkg.amt)}
+                           </button>`
                   }
 
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">

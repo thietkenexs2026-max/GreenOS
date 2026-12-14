@@ -1606,6 +1606,218 @@
         border-color: #ffffff;
         font-weight: 500;
       }
+
+      /* 1-Tap Bank App Deeplink Grid & In-Phone Bank Simulator */
+      .live-webhook-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 12px;
+        background: rgb(var(--c-accent-soft));
+        border: 1px solid rgb(var(--c-accent) / 0.28);
+        font-size: 12.5px;
+        color: rgb(var(--c-accent-text));
+        min-width: 0 !important;
+        box-sizing: border-box;
+      }
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #16a34a;
+        flex-shrink: 0;
+        box-shadow: 0 0 0 3px rgb(22 163 74 / 0.2);
+        animation: pulseDot 1.6s infinite ease-in-out;
+      }
+      @keyframes pulseDot {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.18); opacity: 0.65; }
+      }
+      .bank-app-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .bank-app-tile {
+        position: relative;
+        min-width: 0 !important;
+        box-sizing: border-box;
+        padding: 9px 4px 8px;
+        border-radius: 12px;
+        border: 1.5px solid rgb(var(--c-line) / 0.22);
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        overflow: visible !important;
+        transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      }
+      .bank-app-tile:active {
+        transform: scale(0.97);
+      }
+      .bank-app-tile.on {
+        border-color: rgb(var(--c-accent));
+        background: rgb(var(--c-accent-soft) / 0.65);
+      }
+      .bank-app-check {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: rgb(var(--c-accent));
+        color: #ffffff;
+        font-size: 10.5px;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        border: 1.5px solid #ffffff;
+      }
+      .bank-app-logo-wrap {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: #ffffff;
+        flex-shrink: 0;
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
+      }
+      .bank-app-logo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .bank-app-name {
+        width: 100%;
+        font-size: 11.5px;
+        font-weight: 500;
+        color: rgb(var(--c-fg));
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .bank-app-tag {
+        font-size: 9.5px;
+        font-weight: 500;
+        line-height: 1;
+        padding: 3px 6px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .bank-app-tag.af {
+        background: #dcfce7;
+        color: #15803d;
+      }
+      .bank-app-tag.qr {
+        background: rgb(var(--c-surface-sunken));
+        color: rgb(var(--c-fg-muted));
+      }
+      .copy-inline-pill {
+        height: 26px;
+        padding: 0 9px;
+        border-radius: 999px;
+        border: 1px solid rgb(var(--c-accent) / 0.35);
+        background: #ffffff;
+        color: rgb(var(--c-accent-text));
+        font-size: 11px;
+        font-weight: 500;
+        flex-shrink: 0;
+        white-space: nowrap !important;
+      }
+      .bank-sim-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 220;
+        background: rgb(10 18 14 / 0.62);
+        backdrop-filter: blur(3px);
+        display: none;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .bank-sim-backdrop.open {
+        display: flex;
+      }
+      @media (min-width: 640px) {
+        .bank-sim-backdrop {
+          align-items: center;
+          padding: 16px;
+        }
+      }
+      .bank-sim-sheet {
+        width: 100%;
+        max-width: 430px;
+        max-height: 94vh;
+        overflow-y: auto;
+        background: #f4f6f9;
+        color: #111827;
+        border-radius: 22px 22px 0 0;
+        box-shadow: 0 -14px 42px rgb(0 0 0 / 0.28);
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+      }
+      @media (min-width: 640px) {
+        .bank-sim-sheet {
+          border-radius: 22px;
+        }
+      }
+      .bank-sim-topbar {
+        padding: 12px 14px 14px;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .bank-sim-body {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        min-width: 0 !important;
+      }
+      .bank-sim-card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 12px 13px;
+        border: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        min-width: 0 !important;
+        box-sizing: border-box;
+      }
+      .bank-sim-field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        min-width: 0 !important;
+      }
+      .bank-sim-field span {
+        color: #6b7280;
+        flex-shrink: 0;
+      }
+      .bank-sim-field strong {
+        color: #111827;
+        font-weight: 600;
+        text-align: right;
+        min-width: 0 !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
     </style>
   </head>
   <body>
@@ -1697,7 +1909,7 @@
             <div>
               <span class="service-tag">Tặng +9%</span>
               <h3 class="service-title">Nạp điểm</h3>
-              <p class="service-desc">Quét VietQR cộng điểm ngay.</p>
+              <p class="service-desc">Mở thẳng App Bank điền sẵn 1 chạm.</p>
             </div>
             <img src="/anh-mau/gx/gx-topup-points-art.webp" alt="" class="service-art" />
             <span class="service-cta">Nạp ngay ›</span>
@@ -1856,9 +2068,9 @@
           <h3 class="footer-h">Hướng dẫn & Tài liệu</h3>
           <ul class="footer-links">
             <li><button type="button" onclick="openGuidesScreen()" style="color:rgb(var(--c-accent-text));font-weight:500">Xem hướng dẫn mua hàng ›</button></li>
-            <li><a href="https://gvos.greenfi.vn/HDSD-Thanh-Vien-Dong-Hanh-Va-Tra-Truoc-G-Xanh.pdf" target="_blank" rel="noreferrer">PDF: Thẻ & Điểm tiêu dùng</a></li>
-            <li><a href="https://gvos.greenfi.vn/HDSD-Cho-Xanh-Truy-Xuat-Gtrack-Va-Danh-Gia-Xac-Thuc.pdf" target="_blank" rel="noreferrer">PDF: Kiểm tra nguồn gốc</a></li>
-            <li><a href="https://gvos.greenfi.vn/HDSD-Dat-Truoc-Di-Cho-Mua-San-Pham-Va-Theo-Doi-Don-Hang.pdf" target="_blank" rel="noreferrer">PDF: Đặt hàng trực tuyến</a></li>
+            <li><a href="/HDSD-Thanh-Vien-Dong-Hanh-Va-Tra-Truoc-G-Xanh.pdf" target="_blank" rel="noreferrer">PDF: Thẻ & Điểm tiêu dùng</a></li>
+            <li><a href="/HDSD-Cho-Xanh-Truy-Xuat-Gtrack-Va-Danh-Gia-Xac-Thuc.pdf" target="_blank" rel="noreferrer">PDF: Kiểm tra nguồn gốc</a></li>
+            <li><a href="/HDSD-Dat-Truoc-Di-Cho-Mua-San-Pham-Va-Theo-Doi-Don-Hang.pdf" target="_blank" rel="noreferrer">PDF: Đặt hàng trực tuyến</a></li>
           </ul>
         </div>
       </div>
@@ -1899,6 +2111,7 @@
     </nav>
 
     <div class="toast" id="toastEl"></div>
+    <div class="bank-sim-backdrop" id="bankSimBackdrop" onclick="if(event.target===this) closeBankSimulator()" aria-label="Mô phỏng App Ngân hàng"></div>
 
     <script>
       const STORES = [
@@ -1961,25 +2174,25 @@
           code: 'Bộ 1 - Thẻ & Điểm tiêu dùng',
           title: 'Cách mở thẻ thành viên & Nạp điểm nhận thêm tới +9%',
           poster: '/anh-mau/gx/gx-poster-hdsd-the-diem.webp',
-          pdf: 'https://gvos.greenfi.vn/HDSD-Thanh-Vien-Dong-Hanh-Va-Tra-Truoc-G-Xanh.pdf',
+          pdf: '/HDSD-Thanh-Vien-Dong-Hanh-Va-Tra-Truoc-G-Xanh.pdf',
         },
         {
           code: 'Bộ 2 - Kiểm tra nguồn gốc',
           title: 'Kiểm tra xuất xứ sản phẩm & Gửi đánh giá mua hàng',
           poster: '/anh-mau/gx/gx-poster-hdsd-gtrack.webp',
-          pdf: 'https://gvos.greenfi.vn/HDSD-Cho-Xanh-Truy-Xuat-Gtrack-Va-Danh-Gia-Xac-Thuc.pdf',
+          pdf: '/HDSD-Cho-Xanh-Truy-Xuat-Gtrack-Va-Danh-Gia-Xac-Thuc.pdf',
         },
         {
           code: 'Bộ 3 - Đặt hàng trực tuyến',
           title: 'Đặt hàng nhanh trên web, nhận tại cửa hàng hoặc giao tận nơi',
           poster: '/anh-mau/gx/gx-poster-hdsd-dat-truoc.webp',
-          pdf: 'https://gvos.greenfi.vn/HDSD-Dat-Truoc-Di-Cho-Mua-San-Pham-Va-Theo-Doi-Don-Hang.pdf',
+          pdf: '/HDSD-Dat-Truoc-Di-Cho-Mua-San-Pham-Va-Theo-Doi-Don-Hang.pdf',
         },
         {
           code: 'Bộ 4 - Mở cửa hàng đồng hành',
           title: 'Mô hình cửa hàng Chợ Xanh & Quyền lợi Thành viên F0',
           poster: '/anh-mau/gx/gx-poster-hdsd-pos.webp',
-          pdf: 'https://gvos.greenfi.vn/HDSD-Thanh-Vien-Dong-Hanh-Va-Tra-Truoc-G-Xanh.pdf',
+          pdf: '/HDSD-Thanh-Vien-Dong-Hanh-Va-Tra-Truoc-G-Xanh.pdf',
         },
       ];
 
@@ -2319,6 +2532,12 @@
         traceLot: 'TX-RM-0110',
         topupPkgIdx: 0,
         topupQrActive: false,
+        topupStep: 'select',
+        topupBankId: 'mb',
+        topupShowAllBanks: false,
+        topupSimState: 'ready',
+        topupWaitingReturn: false,
+        topupReceipt: null,
         topupReturnScreen: null,
         memberPin: '587 924',
         orderFilter: 'ALL',
@@ -2923,8 +3142,14 @@
         pushScreen('referral');
       }
 
-      function openTopupScreen(returnTo) {
-        state.topupQrActive = false;
+      function openTopupScreen(returnTo, directPay, requiredAmt) {
+        if (typeof requiredAmt === 'number' && requiredAmt > 0) {
+          const fitIdx = TOPUP_PKGS.findIndex((p) => p.amt + p.bonus >= requiredAmt);
+          if (fitIdx >= 0) state.topupPkgIdx = fitIdx;
+        }
+        state.topupQrActive = !!directPay;
+        state.topupStep = directPay ? 'pay' : 'select';
+        state.topupWaitingReturn = false;
         state.topupReturnScreen = returnTo || null;
         pushScreen('topup');
       }
@@ -3327,8 +3552,8 @@
                 shortage > 0
                   ? `<div style="background:#fffbeb;border:1px solid #f59e0b;border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:7px">
                       <div style="font-size:12.5px;color:#b45309">Thiếu <strong>${shortage.toLocaleString('vi-VN')} điểm</strong> cho đơn này.</div>
-                      <button type="button" onclick="syncCheckoutInputs(); openTopupScreen('checkout')" style="height:38px;border-radius:999px;border:1px solid rgb(var(--c-accent));background:rgb(var(--c-accent-soft));color:rgb(var(--c-accent-text));font-size:12.5px;font-weight:500">
-                        Nạp thêm điểm ›
+                      <button type="button" onclick="syncCheckoutInputs(); openTopupScreen('checkout', true, ${shortage})" style="height:38px;border-radius:999px;border:1px solid rgb(var(--c-accent));background:rgb(var(--c-accent-soft));color:rgb(var(--c-accent-text));font-size:12.5px;font-weight:500">
+                        Nạp & Mở App Bank chuyển khoản ›
                       </button>
                     </div>`
                   : ''
@@ -4118,74 +4343,485 @@
         { code: 'GOI-20M', amt: 20000000, bonus: 1800000, rate: '+9%', tier: 'Mở Thẻ Đại Sứ (+9%)' },
       ];
 
-      function confirmTopupTransfer() {
+      const RECEIVING_BANK = {
+        bankId: 'mb',
+        bankShort: 'MB',
+        bankDisplay: 'MB Bank',
+        bankFull: 'MB Bank - Ngân hàng Quân Đội',
+        accountNo: '6868889901',
+        accountNoDisplay: '6868 8899 01',
+        accountName: 'CONG TY CP G XANH',
+      };
+
+      /* Official VietQR Deeplink Bank Apps (synced with api.vietqr.io/v2/ios-app-deeplinks) */
+      const VIETQR_BANKS = [
+        { id: 'mb', name: 'MB Bank', appTitle: 'App MB Bank', short: 'MB', color: '#141ED2', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/mb-ios.webp' },
+        { id: 'icb', name: 'VietinBank', appTitle: 'VietinBank iPay', short: 'CTG', color: '#005993', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/icb-ios.webp' },
+        { id: 'bidv', name: 'BIDV', appTitle: 'BIDV SmartBanking', short: 'BIDV', color: '#006B68', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/bidv-ios.webp' },
+        { id: 'acb', name: 'ACB', appTitle: 'ACB ONE', short: 'ACB', color: '#004B9B', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/acb-ios.webp' },
+        { id: 'vcb', name: 'Vietcombank', tileLabel: 'VCB', appTitle: 'VCB Digibank', short: 'VCB', color: '#007A33', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/vcb-ios.webp' },
+        { id: 'tcb', name: 'Techcombank', tileLabel: 'Techcom', appTitle: 'Techcombank', short: 'TCB', color: '#D71920', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/tcb-ios.webp' },
+        { id: 'vpb', name: 'VPBank', appTitle: 'VPBank NEO', short: 'VPB', color: '#008B45', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/vpb-ios.webp' },
+        { id: 'tpb', name: 'TPBank', appTitle: 'TPBank Mobile', short: 'TPB', color: '#6E2B8A', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/tpb-ios.webp' },
+        { id: 'ocb', name: 'OCB', appTitle: 'OCB OMNI', short: 'OCB', color: '#00843D', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/ocb-ios.webp' },
+        { id: 'vba', name: 'Agribank', appTitle: 'Agribank Plus', short: 'VBA', color: '#A61D33', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/vba-ios.webp' },
+        { id: 'cake', name: 'CAKE', appTitle: 'CAKE VPBank', short: 'CAKE', color: '#E91E63', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/cake-ios.webp' },
+        { id: 'timo', name: 'Timo', appTitle: 'Timo Bank', short: 'TIMO', color: '#5A2D82', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/timo-ios.webp' },
+      ];
+
+      function getSelectedBank() {
+        return VIETQR_BANKS.find((b) => b.id === state.topupBankId) || VIETQR_BANKS[0];
+      }
+
+      function getTopupTransferMemo(pkg) {
+        const cleanMember = (state.userProfile.memberCode || 'CX889901').replace(/[^A-Z0-9]/gi, '').toUpperCase();
+        const cleanPkg = (pkg.code || 'NAP').replace(/[^A-Z0-9]/gi, '').toUpperCase();
+        return `GXANH ${cleanMember} ${cleanPkg}`;
+      }
+
+      function buildVietQrDeeplink(appId, amountVnd, memo) {
+        const returnUrl = window.location.origin + window.location.pathname + '?flow=topup&paid=1';
+        const ba = `${RECEIVING_BANK.accountNo}@${RECEIVING_BANK.bankId}`;
+        return (
+          `https://dl.vietqr.io/pay?app=${encodeURIComponent(appId)}` +
+          `&ba=${ba}` +
+          `&am=${amountVnd}` +
+          `&tn=${encodeURIComponent(memo)}` +
+          `&bn=${encodeURIComponent(RECEIVING_BANK.accountName)}` +
+          `&url=${encodeURIComponent(returnUrl)}`
+        );
+      }
+
+      function buildVietQrImageUrl(amountVnd, memo) {
+        return (
+          `https://img.vietqr.io/image/${RECEIVING_BANK.bankShort}-${RECEIVING_BANK.accountNo}-qr_only.png` +
+          `?amount=${amountVnd}` +
+          `&addInfo=${encodeURIComponent(memo)}` +
+          `&accountName=${encodeURIComponent(RECEIVING_BANK.accountName)}`
+        );
+      }
+
+      function selectTopupBank(bankId) {
+        state.topupBankId = bankId;
+        try {
+          window.localStorage.setItem('gx_last_bank_id', bankId);
+        } catch (e) {}
+        renderSubScreen();
+      }
+
+      function copyTextFast(val, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(String(val)).catch(() => {});
+        }
+        showToast('Đã sao chép ' + label);
+      }
+
+      function downloadVietQrQuick() {
         const pkg = TOPUP_PKGS[state.topupPkgIdx] || TOPUP_PKGS[0];
+        const memo = getTopupTransferMemo(pkg);
+        const qrUrl = buildVietQrImageUrl(pkg.amt, memo);
+        const a = document.createElement('a');
+        a.href = qrUrl;
+        a.target = '_blank';
+        a.rel = 'noreferrer';
+        a.download = `VietQR-GXanh-${pkg.amt}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Đã mở ảnh mã QR - chọn Lưu về thư viện để quét trong App Bank');
+      }
+
+      function isRealMobileHandset() {
+        const isMobileUa = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+        const inDesktopPreviewIframe = window.self !== window.top;
+        return isMobileUa && !inDesktopPreviewIframe;
+      }
+
+      function launchBankAppDeeplink(forceRealLink) {
+        const bank = getSelectedBank();
+        const pkg = TOPUP_PKGS[state.topupPkgIdx] || TOPUP_PKGS[0];
+        const memo = getTopupTransferMemo(pkg);
+        const dlUrl = buildVietQrDeeplink(bank.id, pkg.amt, memo);
+
+        if (forceRealLink || isRealMobileHandset()) {
+          state.topupWaitingReturn = true;
+          renderSubScreen();
+          showToast(`Đang mở ${bank.appTitle}...`);
+          window.location.href = dlUrl;
+          return;
+        }
+        openBankSimulator();
+      }
+
+      function openBankSimulator() {
+        const bank = getSelectedBank();
+        state.topupSimState = bank.autofill ? 'ready' : 'qr_scan';
+        renderBankSimulator();
+        const el = document.getElementById('bankSimBackdrop');
+        if (el) el.classList.add('open');
+      }
+
+      function closeBankSimulator() {
+        const el = document.getElementById('bankSimBackdrop');
+        if (el) el.classList.remove('open');
+      }
+
+      function simPickSavedQrPhoto() {
+        state.topupSimState = 'ready';
+        renderBankSimulator();
+        showToast('Đã đọc ảnh QR - tự điền đủ 100% thông tin');
+      }
+
+      function executeBankSimTransfer() {
+        if (state.topupSimState === 'processing' || state.topupSimState === 'done') return;
+        state.topupSimState = 'processing';
+        renderBankSimulator();
+        setTimeout(() => {
+          state.topupSimState = 'done';
+          renderBankSimulator();
+          setTimeout(() => {
+            closeBankSimulator();
+            const bank = getSelectedBank();
+            confirmTopupTransfer(`${bank.name} (1 chạm)`);
+          }, 850);
+        }, 750);
+      }
+
+      function renderBankSimulator() {
+        const host = document.getElementById('bankSimBackdrop');
+        if (!host) return;
+        const bank = getSelectedBank();
+        const pkg = TOPUP_PKGS[state.topupPkgIdx] || TOPUP_PKGS[0];
+        const memo = getTopupTransferMemo(pkg);
+        const dlUrl = buildVietQrDeeplink(bank.id, pkg.amt, memo);
+
+        let bodyHtml = '';
+        if (state.topupSimState === 'qr_scan') {
+          bodyHtml = `
+            <div class="bank-sim-card" style="background:#fffbeb;border-color:#fcd34d">
+              <div style="font-size:12.5px;font-weight:600;color:#92400e">${bank.appTitle} mở thẳng vào màn Quét QR</div>
+              <div style="font-size:12px;line-height:1.45;color:#78350f">
+                Theo chính sách bảo mật của ${bank.name}, Deeplink từ trình duyệt sẽ bật thẳng camera Quét QR của app. Khách chỉ cần chọn ảnh QR vừa lưu (1 chạm) là tự điền đủ tiền & nội dung:
+              </div>
+              <button type="button" class="cta-main" style="height:44px;background:${bank.color}" onclick="simPickSavedQrPhoto()">
+                Chọn ảnh QR Chợ Xanh từ thư viện
+              </button>
+            </div>
+          `;
+        } else if (state.topupSimState === 'processing' || state.topupSimState === 'done') {
+          const isDone = state.topupSimState === 'done';
+          bodyHtml = `
+            <div class="bank-sim-card" style="align-items:center;text-align:center;padding:24px 16px;gap:10px">
+              <div style="width:52px;height:52px;border-radius:999px;background:${isDone ? '#dcfce7' : '#e0e7ff'};color:${isDone ? '#15803d' : bank.color};display:grid;place-items:center;font-size:24px;font-weight:700">
+                ${isDone ? '✓' : '⋯'}
+              </div>
+              <div style="font-size:15.5px;font-weight:600;color:#111827">
+                ${isDone ? `Chuyển thành công ${vnd(pkg.amt)}!` : 'Đang xác thực FaceID & chuyển Napas 247...'}
+              </div>
+              <div style="font-size:12.5px;color:#4b5563">
+                ${isDone ? 'Đang tự động quay lại Chợ Xanh và cộng điểm...' : `Tới ${RECEIVING_BANK.accountName} - ${RECEIVING_BANK.bankDisplay}`}
+              </div>
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:11px;background:#dcfce7;border:1px solid #86efac;color:#166534;font-size:12px;font-weight:500">
+              <span>✓</span>
+              <span style="min-width:0">Đã tự động điền toàn bộ thông tin từ Chợ Xanh</span>
+            </div>
+
+            <div class="bank-sim-card">
+              <div style="font-size:11.5px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.03em">Nguồn tiền của bạn</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <div style="min-width:0">
+                  <div style="font-size:13.5px;font-weight:600;color:#111827">TK Thanh toán ${bank.name}</div>
+                  <div style="font-size:12px;color:#6b7280">•••• 9821 - Số dư khả dụng đủ thanh toán</div>
+                </div>
+                <span class="bank-app-tag af">Napas 247</span>
+              </div>
+            </div>
+
+            <div class="bank-sim-card">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span style="font-size:11.5px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.03em">Thông tin thụ hưởng (Điền sẵn)</span>
+                <span class="bank-app-tag af">Đã khóa chuẩn ✓</span>
+              </div>
+              <div class="bank-sim-field"><span>Ngân hàng nhận</span><strong>${RECEIVING_BANK.bankFull}</strong></div>
+              <div class="bank-sim-field"><span>Số tài khoản</span><strong>${RECEIVING_BANK.accountNoDisplay}</strong></div>
+              <div class="bank-sim-field"><span>Chủ tài khoản</span><strong>${RECEIVING_BANK.accountName}</strong></div>
+              <div style="border-top:1px dashed #e5e7eb;margin:2px 0"></div>
+              <div class="bank-sim-field">
+                <span>Số tiền chuyển</span>
+                <strong style="font-size:16px;color:${bank.color}">${vnd(pkg.amt)}</strong>
+              </div>
+              <div class="bank-sim-field">
+                <span>Nội dung CK</span>
+                <strong style="color:#15803d">${memo}</strong>
+              </div>
+            </div>
+
+            <button type="button" class="cta-main" style="background:${bank.color};height:48px;border-radius:12px" onclick="executeBankSimTransfer()">
+              Xác thực FaceID - Chuyển ${vnd(pkg.amt)}
+            </button>
+          `;
+        }
+
+        host.innerHTML = `
+          <div class="bank-sim-sheet" role="dialog" aria-modal="true">
+            <div class="bank-sim-topbar" style="background:${bank.color}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px">
+                <button type="button" onclick="closeBankSimulator()" style="height:28px;padding:0 10px;border-radius:999px;border:0;background:rgb(255 255 255 / 0.18);color:#ffffff;font-size:12px;font-weight:500">
+                  ‹ Quay về Chợ Xanh
+                </button>
+                <span style="opacity:0.88;font-size:11.5px">Mô phỏng màn hình App Bank</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <div class="bank-app-logo-wrap" style="background:#ffffff;width:42px;height:42px;border:1.5px solid rgb(255 255 255 / 0.5)">
+                  <img src="${bank.logo}" alt="${bank.name}" onerror="this.style.display='none';this.parentElement.style.background='${bank.color}';this.parentElement.textContent='${bank.short}'" />
+                </div>
+                <div style="min-width:0">
+                  <div style="font-size:15.5px;font-weight:600;line-height:1.25">${bank.appTitle}</div>
+                  <div style="font-size:12px;opacity:0.88">Chuyển tiền nhanh liên ngân hàng 24/7</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bank-sim-body">
+              ${bodyHtml}
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:2px;font-size:11.5px;color:#6b7280">
+                <span>Link chuẩn: dl.vietqr.io/pay?app=${bank.id}</span>
+                <a href="${dlUrl}" target="_blank" rel="noreferrer" style="color:${bank.color};font-weight:600;text-decoration:none;white-space:nowrap">Mở link thật ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function confirmTopupTransfer(sourceLabel) {
+        const pkg = TOPUP_PKGS[state.topupPkgIdx] || TOPUP_PKGS[0];
+        const bank = getSelectedBank();
         const totalCredit = pkg.amt + pkg.bonus;
+        const txCode = 'FT' + String(Date.now()).slice(-8);
         checkoutDraft.pointsBalance += totalCredit;
         state.ledger.unshift({
           id: 'lg-' + Date.now(),
-          title: `Nạp điểm ${pkg.code} (${pkg.rate})`,
-          time: 'Vừa xong',
+          title: `Nạp điểm ${pkg.code} qua ${sourceLabel || bank.name}`,
+          time: 'Vừa xong - Tự động 24/7',
           delta: '+' + totalCredit.toLocaleString('vi-VN') + ' điểm',
           pos: true,
         });
+        state.topupReceipt = {
+          txCode,
+          bankName: sourceLabel || bank.name,
+          amountVnd: pkg.amt,
+          bonusPoints: pkg.bonus,
+          rate: pkg.rate,
+          totalCredit,
+          newBalance: checkoutDraft.pointsBalance,
+          memo: getTopupTransferMemo(pkg),
+        };
+        state.topupWaitingReturn = false;
         state.topupQrActive = false;
-        showToast(`Đã cộng +${totalCredit.toLocaleString('vi-VN')} điểm`);
+        state.topupStep = 'success';
+        showToast(`Đã nhận chuyển khoản - Cộng +${totalCredit.toLocaleString('vi-VN')} điểm`);
+        renderAll();
+      }
+
+      function finishTopupSuccessFlow() {
         if (state.topupReturnScreen === 'checkout') {
           state.topupReturnScreen = null;
+          state.topupStep = 'select';
           state.screen = 'checkout';
           syncBodyClasses();
           renderAll();
           return;
         }
+        state.topupStep = 'select';
         openMemberScreen();
       }
 
       function renderTopupScreen() {
+        try {
+          const savedBank = window.localStorage.getItem('gx_last_bank_id');
+          if (savedBank && VIETQR_BANKS.some((b) => b.id === savedBank) && !state._bankLoaded) {
+            state.topupBankId = savedBank;
+            state._bankLoaded = true;
+          }
+        } catch (e) {}
+
         const pkg = TOPUP_PKGS[state.topupPkgIdx] || TOPUP_PKGS[0];
         const totalCredit = pkg.amt + pkg.bonus;
-        setSubHeader(state.topupQrActive ? 'Quét mã VietQR' : 'Nạp điểm', null, false);
+        const bank = getSelectedBank();
+        const memo = getTopupTransferMemo(pkg);
+        const qrImgUrl = buildVietQrImageUrl(pkg.amt, memo);
+        const step = state.topupStep || (state.topupQrActive ? 'pay' : 'select');
 
-        if (state.topupQrActive) {
+        if (step === 'success' && state.topupReceipt) {
+          const rc = state.topupReceipt;
+          setSubHeader('Đã nhận chuyển khoản', null, false);
           return `
             <div class="sub-grid-12">
-              <div class="sub-card">
-                <h2 style="margin:0;font-size:16.5px;font-weight:600">Chuyển khoản gói ${vnd(pkg.amt)}</h2>
-                <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;background:rgb(var(--c-surface-sunken));padding:11px 12px;border-radius:11px">
-                  <div style="display:flex;justify-content:space-between"><span>Ngân hàng</span><strong>MB Bank</strong></div>
-                  <div style="display:flex;justify-content:space-between"><span>Chủ TK</span><strong>CONG TY CP G XANH</strong></div>
-                  <div style="display:flex;justify-content:space-between"><span>Số tài khoản</span><strong class="code-num">6868 8899 01</strong></div>
-                  <div style="display:flex;justify-content:space-between"><span>Số tiền</span><strong class="code-num" style="color:rgb(var(--c-accent-text))">${vnd(pkg.amt)}</strong></div>
-                  <div style="display:flex;justify-content:space-between"><span>Nội dung</span><strong class="code-num">GXANH CX889901</strong></div>
+              <div class="sub-card" style="border-color:rgb(var(--c-accent));background:linear-gradient(180deg,rgb(var(--c-accent-soft)/0.7) 0%,#ffffff 48%)">
+                <div style="display:flex;align-items:center;gap:11px;min-width:0">
+                  <div style="width:44px;height:44px;border-radius:999px;background:rgb(var(--c-accent));color:#ffffff;display:grid;place-items:center;font-size:21px;font-weight:700;flex-shrink:0">✓</div>
+                  <div style="min-width:0">
+                    <div style="font-size:16.5px;font-weight:600;color:rgb(var(--c-fg))">Cộng +${rc.totalCredit.toLocaleString('vi-VN')} điểm thành công</div>
+                    <div style="font-size:12.5px;color:rgb(var(--c-accent-text))">Khớp lệnh tự động qua Webhook - không cần chụp biên lai</div>
+                  </div>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:8px">
-                  <button type="button" class="cta-main" style="height:44px" onclick="confirmTopupTransfer()">Xác nhận đã chuyển khoản</button>
-                  <button type="button" class="aisle-more" style="height:38px;justify-content:center" onclick="state.topupQrActive=false; renderSubScreen()">Chọn gói khác</button>
-                </div>
-              </div>
 
-              <div class="sub-card" style="align-items:center;text-align:center">
-                <div style="padding:14px;border-radius:14px;border:1.5px solid rgb(var(--c-accent));background:#fff;display:inline-flex;flex-direction:column;align-items:center;gap:8px">
-                  <span style="font-size:11.5px;font-weight:600;color:rgb(var(--c-accent-text))">VIETQR - NAPAS 247</span>
-                  <svg width="160" height="160" viewBox="0 0 120 120" fill="none" aria-label="Mã VietQR">
-                    <rect width="120" height="120" rx="8" fill="#FFFFFF"/>
-                    <rect x="8" y="8" width="32" height="32" rx="4" stroke="#14532D" stroke-width="5"/>
-                    <rect x="17" y="17" width="14" height="14" rx="2" fill="#166534"/>
-                    <rect x="80" y="8" width="32" height="32" rx="4" stroke="#14532D" stroke-width="5"/>
-                    <rect x="89" y="17" width="14" height="14" rx="2" fill="#166534"/>
-                    <rect x="8" y="80" width="32" height="32" rx="4" stroke="#14532D" stroke-width="5"/>
-                    <rect x="17" y="89" width="14" height="14" rx="2" fill="#166534"/>
-                    <path d="M50 12h8v8h-8zM64 12h6v14h-6zM50 28h12v6H50zM48 48h24v24H48zM12 50h14v6H12zM32 50h8v16h-8zM82 50h12v8H82zM100 48h10v18h-10zM50 82h10v10H50zM66 80h14v8H66zM86 82h24v8H86zM52 98h18v12H52zM78 96h12v14H78zM98 96h12v14H98z" fill="#0F1C14"/>
-                    <rect x="53" y="53" width="14" height="14" rx="3" fill="#FFFFFF"/>
-                    <circle cx="60" cy="60" r="4" fill="#166534"/>
-                  </svg>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;background:rgb(var(--c-surface-sunken));padding:12px;border-radius:12px">
+                  <div style="display:flex;justify-content:space-between;gap:8px"><span style="color:rgb(var(--c-fg-muted))">Phương thức</span><strong>${rc.bankName}</strong></div>
+                  <div style="display:flex;justify-content:space-between;gap:8px"><span style="color:rgb(var(--c-fg-muted))">Số tiền đã chuyển</span><strong>${vnd(rc.amountVnd)}</strong></div>
+                  <div style="display:flex;justify-content:space-between;gap:8px"><span style="color:rgb(var(--c-fg-muted))">Điểm thưởng (${rc.rate})</span><strong style="color:rgb(var(--c-accent-text))">+${rc.bonusPoints.toLocaleString('vi-VN')} điểm</strong></div>
+                  <div style="display:flex;justify-content:space-between;gap:8px"><span style="color:rgb(var(--c-fg-muted))">Mã tham chiếu</span><strong>${rc.txCode}</strong></div>
+                  <div style="display:flex;justify-content:space-between;gap:8px;padding-top:7px;border-top:1px solid rgb(var(--c-line)/0.18);font-size:14.5px">
+                    <span>Số dư điểm mới</span>
+                    <strong style="color:rgb(var(--c-accent-text))">${rc.newBalance.toLocaleString('vi-VN')} điểm</strong>
+                  </div>
                 </div>
-                <div style="font-size:13px;color:rgb(var(--c-fg-muted))">Nhận ngay <strong style="color:rgb(var(--c-accent-text))">+${totalCredit.toLocaleString('vi-VN')} điểm</strong></div>
+
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <button type="button" class="cta-main" onclick="finishTopupSuccessFlow()">
+                    ${state.topupReturnScreen === 'checkout' ? 'Quay lại hoàn tất đơn hàng' : 'Xem Thẻ thành viên'}
+                  </button>
+                  <button type="button" class="aisle-more" style="height:38px;justify-content:center" onclick="state.topupStep='pay'; state.topupQrActive=true; renderSubScreen()">
+                    Thử lại luồng mở App Ngân hàng khác
+                  </button>
+                </div>
               </div>
             </div>
           `;
         }
 
+        if (step === 'pay') {
+          setSubHeader('Chuyển khoản 1 chạm', null, false);
+          const shownBanks = state.topupShowAllBanks ? VIETQR_BANKS : VIETQR_BANKS.slice(0, 8);
+          return `
+            <div class="live-webhook-bar">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0">
+                <span class="live-dot"></span>
+                <span class="clamp-1" style="font-weight:500">Tự cộng +${totalCredit.toLocaleString('vi-VN')} điểm khi chuyển xong</span>
+              </div>
+              <button type="button" class="copy-inline-pill" onclick="state.topupStep='select'; state.topupQrActive=false; renderSubScreen()">Đổi gói</button>
+            </div>
+
+            ${
+              state.topupWaitingReturn
+                ? `<div class="sub-card" style="background:#fffbeb;border-color:#f59e0b;gap:8px">
+                     <div style="font-size:13px;font-weight:600;color:#92400e">Đã gửi lệnh mở ${bank.appTitle}</div>
+                     <div style="font-size:12px;color:#78350f">Sau khi bấm xác nhận chuyển trong App ${bank.name}, hệ thống tự cộng điểm. Nếu đang test mẫu, bấm nút dưới để giả lập Webhook tiền về:</div>
+                     <button type="button" class="cta-main" style="height:40px" onclick="confirmTopupTransfer('${bank.name} (Deeplink)')">Giả lập Ngân hàng báo tiền đã về ✓</button>
+                   </div>`
+                : ''
+            }
+
+            <div class="sub-grid-12">
+              <div class="sub-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                  <div style="min-width:0">
+                    <h2 style="margin:0;font-size:15.5px;font-weight:600">1. Chọn Ngân hàng mở App</h2>
+                    <div style="font-size:12px;color:rgb(var(--c-fg-muted));margin-top:2px">Điền sẵn STK, số tiền ${vnd(pkg.amt)} & nội dung</div>
+                  </div>
+                  <span class="service-tag" style="flex-shrink:0">1 chạm</span>
+                </div>
+
+                <div class="bank-app-grid">
+                  ${shownBanks
+                    .map((b) => {
+                      const on = b.id === bank.id;
+                      return `
+                        <button type="button" class="bank-app-tile ${on ? 'on' : ''}" onclick="selectTopupBank('${b.id}')">
+                          ${on ? '<span class="bank-app-check">✓</span>' : ''}
+                          <span class="bank-app-logo-wrap" style="background:${b.color}">
+                            <img src="${b.logo}" alt="${b.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='${b.short}'" />
+                          </span>
+                          <span class="bank-app-name">${b.tileLabel || b.name}</span>
+                          <span class="bank-app-tag ${b.autofill ? 'af' : 'qr'}">${b.autofill ? 'Tự điền' : 'Mở QR'}</span>
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+
+                <button
+                  type="button"
+                  onclick="state.topupShowAllBanks=!state.topupShowAllBanks; renderSubScreen()"
+                  style="height:32px;border-radius:9px;border:1px dashed rgb(var(--c-line)/0.35);background:rgb(var(--c-surface-sunken)/0.6);color:rgb(var(--c-fg-muted));font-size:12px;font-weight:500"
+                >
+                  ${state.topupShowAllBanks ? 'Thu gọn danh sách ngân hàng ▲' : `Xem thêm ${VIETQR_BANKS.length - 8} ngân hàng khác ▼`}
+                </button>
+
+                <div style="display:flex;flex-direction:column;gap:8px;padding-top:2px">
+                  <button type="button" class="cta-main" style="background:${bank.color};height:48px" onclick="launchBankAppDeeplink(false)">
+                    Mở ${bank.appTitle} - Chuyển ${vnd(pkg.amt)}
+                  </button>
+
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                    <button type="button" class="aisle-more" style="height:38px;justify-content:center;background:rgb(var(--c-accent-soft));color:rgb(var(--c-accent-text))" onclick="openBankSimulator()">
+                      Xem màn App Bank mẫu
+                    </button>
+                    <button type="button" class="aisle-more" style="height:38px;justify-content:center" onclick="downloadVietQrQuick()">
+                      Lưu ảnh mã QR
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sub-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                  <h3 style="margin:0;font-size:14.5px;font-weight:600">2. Hoặc quét mã VietQR động</h3>
+                  <span style="font-size:11.5px;font-weight:600;color:rgb(var(--c-accent-text))">NAPAS 247</span>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border-radius:14px;border:1.5px solid rgb(var(--c-accent)/0.4);background:#ffffff">
+                  <img
+                    src="${qrImgUrl}"
+                    alt="Mã VietQR động ${vnd(pkg.amt)}"
+                    style="width:168px;height:168px;object-fit:contain;border-radius:8px"
+                  />
+                  <div style="font-size:12px;color:rgb(var(--c-fg-muted));text-align:center">
+                    Quét bằng bất kỳ App Ngân hàng / Ví điện tử nào cũng tự nhận đúng <strong>${vnd(pkg.amt)}</strong>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;background:rgb(var(--c-surface-sunken));padding:11px 12px;border-radius:11px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                    <span style="color:rgb(var(--c-fg-muted))">Ngân hàng nhận</span>
+                    <strong>${RECEIVING_BANK.bankDisplay}</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                    <span style="color:rgb(var(--c-fg-muted))">Chủ tài khoản</span>
+                    <strong>${RECEIVING_BANK.accountName}</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                    <span style="color:rgb(var(--c-fg-muted))">Số tài khoản</span>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <strong>${RECEIVING_BANK.accountNoDisplay}</strong>
+                      <button type="button" class="copy-inline-pill" onclick="copyTextFast('${RECEIVING_BANK.accountNo}', 'Số tài khoản')">Chép</button>
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                    <span style="color:rgb(var(--c-fg-muted))">Số tiền</span>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <strong style="color:rgb(var(--c-accent-text))">${vnd(pkg.amt)}</strong>
+                      <button type="button" class="copy-inline-pill" onclick="copyTextFast('${pkg.amt}', 'Số tiền')">Chép</button>
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                    <span style="color:rgb(var(--c-fg-muted))">Nội dung</span>
+                    <div style="display:flex;align-items:center;gap:6px;min-width:0">
+                      <strong class="clamp-1" style="color:rgb(var(--c-accent-text))">${memo}</strong>
+                      <button type="button" class="copy-inline-pill" onclick="copyTextFast('${memo}', 'Nội dung CK')">Chép</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        setSubHeader('Nạp điểm', null, false);
         return `
           ${
             state.topupReturnScreen === 'checkout'
@@ -4197,7 +4833,10 @@
           }
           <div class="sub-grid-12">
             <div class="sub-card">
-              <h2 style="margin:0;font-size:15.5px;font-weight:600">Chọn gói nạp</h2>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <h2 style="margin:0;font-size:15.5px;font-weight:600">Chọn gói nạp điểm</h2>
+                <span class="service-tag">Mở thẳng App Bank</span>
+              </div>
               <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:9px">
                 ${TOPUP_PKGS.map(
                   (k, idx) => `
@@ -4216,14 +4855,16 @@
 
             <aside class="sub-card sub-sticky-aside">
               <div style="display:flex;flex-direction:column;gap:7px;font-size:13.5px">
-                <div style="display:flex;justify-content:space-between"><span style="color:rgb(var(--c-fg-muted))">Thanh toán</span><span>${vnd(pkg.amt)}</span></div>
-                <div style="display:flex;justify-content:space-between;color:rgb(var(--c-accent-text))"><span>Điểm tặng (${pkg.rate})</span><span>+${pkg.bonus.toLocaleString('vi-VN')} điểm</span></div>
+                <div style="display:flex;justify-content:space-between"><span style="color:rgb(var(--c-fg-muted))">Số tiền chuyển khoản</span><span>${vnd(pkg.amt)}</span></div>
+                <div style="display:flex;justify-content:space-between;color:rgb(var(--c-accent-text))"><span>Điểm thưởng (${pkg.rate})</span><span>+${pkg.bonus.toLocaleString('vi-VN')} điểm</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:15.5px;font-weight:600;padding-top:8px;border-top:1px solid rgb(var(--c-line)/0.16)">
                   <span>Tổng điểm nhận</span>
                   <span style="color:rgb(var(--c-accent-text))">${totalCredit.toLocaleString('vi-VN')} điểm</span>
                 </div>
               </div>
-              <button type="button" class="cta-main" onclick="state.topupQrActive=true; renderSubScreen()">Tạo mã VietQR</button>
+              <button type="button" class="cta-main" onclick="state.topupStep='pay'; state.topupQrActive=true; renderSubScreen()">
+                Tiếp tục chuyển khoản - ${vnd(pkg.amt)}
+              </button>
             </aside>
           </div>
         `;
@@ -4321,8 +4962,21 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
       }
 
-      syncBodyClasses();
-      renderAll();
+      (function bootInitialQueryFlow() {
+        const params = new URLSearchParams(window.location.search);
+        const flow = params.get('flow');
+        const paid = params.get('paid');
+        if (flow === 'topup') {
+          state.screen = 'topup';
+          state.topupStep = 'pay';
+          state.topupQrActive = true;
+        }
+        syncBodyClasses();
+        renderAll();
+        if (paid === '1') {
+          confirmTopupTransfer('Deeplink Ngân hàng');
+        }
+      })();
 
       (function initViewportSwitch() {
         const params = new URLSearchParams(window.location.search);
@@ -4333,7 +4987,12 @@
 
         const stage = document.createElement('div');
         stage.className = 'vp-mobile-stage';
-        const embedUrl = window.location.pathname + '?embed=1&t=' + Date.now();
+        const embedParams = new URLSearchParams();
+        embedParams.set('embed', '1');
+        if (params.get('flow')) embedParams.set('flow', params.get('flow'));
+        if (params.get('paid')) embedParams.set('paid', params.get('paid'));
+        embedParams.set('t', String(Date.now()));
+        const embedUrl = window.location.pathname + '?' + embedParams.toString();
         stage.innerHTML = '<div class="vp-phone-shell"><iframe title="Chợ Xanh G-Xanh Mobile 390px" src="' + embedUrl + '"></iframe></div>';
         document.body.appendChild(stage);
 

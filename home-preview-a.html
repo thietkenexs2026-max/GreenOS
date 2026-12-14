@@ -4335,35 +4335,36 @@
       }
 
       const TOPUP_PKGS = [
-        { code: 'GOI-200K', amt: 200000, bonus: 4000, rate: '+2%', tier: 'Nhận 204.000 điểm' },
-        { code: 'GOI-1M', amt: 1000000, bonus: 25000, rate: '+2,5%', tier: 'Nhận 1.025.000 điểm' },
-        { code: 'GOI-2M', amt: 2000000, bonus: 60000, rate: '+3%', tier: 'Mở Thẻ Hạt Giống Xanh' },
-        { code: 'GOI-5M', amt: 5000000, bonus: 250000, rate: '+5%', tier: 'Mở Thẻ Mầm Xanh' },
-        { code: 'GOI-10M', amt: 10000000, bonus: 700000, rate: '+7%', tier: 'Mở Thẻ Rừng Xanh' },
-        { code: 'GOI-20M', amt: 20000000, bonus: 1800000, rate: '+9%', tier: 'Mở Thẻ Đại Sứ (+9%)' },
+        { code: 'TEST2K', amt: 2000, bonus: 100, rate: 'Test', tier: 'Gói test thật 2.000 ₫' },
+        { code: 'TEST10K', amt: 10000, bonus: 500, rate: 'Test', tier: 'Gói test thật 10.000 ₫' },
+        { code: 'GOI200K', amt: 200000, bonus: 4000, rate: '+2%', tier: 'Nhận 204.000 điểm' },
+        { code: 'GOI1M', amt: 1000000, bonus: 25000, rate: '+2,5%', tier: 'Nhận 1.025.000 điểm' },
+        { code: 'GOI2M', amt: 2000000, bonus: 60000, rate: '+3%', tier: 'Mở Thẻ Hạt Giống Xanh' },
+        { code: 'GOI5M', amt: 5000000, bonus: 250000, rate: '+5%', tier: 'Mở Thẻ Mầm Xanh' },
       ];
 
       const RECEIVING_BANK = {
-        bankId: 'mb',
-        bankShort: 'MB',
-        bankDisplay: 'MB Bank',
-        bankFull: 'MB Bank - Ngân hàng Quân Đội',
-        accountNo: '6868889901',
-        accountNoDisplay: '6868 8899 01',
-        accountName: 'CONG TY CP G XANH',
+        bankId: 'tcb',
+        bankShort: 'TCB',
+        bankBin: '970407',
+        bankDisplay: 'Techcombank',
+        bankFull: 'Techcombank (970407)',
+        accountNo: '28056668888',
+        accountNoDisplay: '2805 666 8888',
+        accountName: 'Tự tra cứu NAPAS 24/7',
       };
 
-      /* Official VietQR Deeplink Bank Apps (synced with api.vietqr.io/v2/ios-app-deeplinks) */
+      /* Official VietQR Deeplink Bank Apps (5 autofill=1 apps placed first) */
       const VIETQR_BANKS = [
         { id: 'mb', name: 'MB Bank', appTitle: 'App MB Bank', short: 'MB', color: '#141ED2', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/mb-ios.webp' },
         { id: 'icb', name: 'VietinBank', appTitle: 'VietinBank iPay', short: 'CTG', color: '#005993', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/icb-ios.webp' },
         { id: 'bidv', name: 'BIDV', appTitle: 'BIDV SmartBanking', short: 'BIDV', color: '#006B68', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/bidv-ios.webp' },
         { id: 'acb', name: 'ACB', appTitle: 'ACB ONE', short: 'ACB', color: '#004B9B', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/acb-ios.webp' },
-        { id: 'vcb', name: 'Vietcombank', tileLabel: 'VCB', appTitle: 'VCB Digibank', short: 'VCB', color: '#007A33', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/vcb-ios.webp' },
+        { id: 'ocb', name: 'OCB', appTitle: 'OCB OMNI', short: 'OCB', color: '#00843D', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/ocb-ios.webp' },
         { id: 'tcb', name: 'Techcombank', tileLabel: 'Techcom', appTitle: 'Techcombank', short: 'TCB', color: '#D71920', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/tcb-ios.webp' },
+        { id: 'vcb', name: 'Vietcombank', tileLabel: 'VCB', appTitle: 'VCB Digibank', short: 'VCB', color: '#007A33', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/vcb-ios.webp' },
         { id: 'vpb', name: 'VPBank', appTitle: 'VPBank NEO', short: 'VPB', color: '#008B45', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/vpb-ios.webp' },
         { id: 'tpb', name: 'TPBank', appTitle: 'TPBank Mobile', short: 'TPB', color: '#6E2B8A', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/tpb-ios.webp' },
-        { id: 'ocb', name: 'OCB', appTitle: 'OCB OMNI', short: 'OCB', color: '#00843D', autofill: true, logo: 'https://cdn.vietqr.io/bank-app-icon/ocb-ios.webp' },
         { id: 'vba', name: 'Agribank', appTitle: 'Agribank Plus', short: 'VBA', color: '#A61D33', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/vba-ios.webp' },
         { id: 'cake', name: 'CAKE', appTitle: 'CAKE VPBank', short: 'CAKE', color: '#E91E63', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/cake-ios.webp' },
         { id: 'timo', name: 'Timo', appTitle: 'Timo Bank', short: 'TIMO', color: '#5A2D82', autofill: false, logo: 'https://cdn.vietqr.io/bank-app-icon/timo-ios.webp' },
@@ -4376,7 +4377,7 @@
       function getTopupTransferMemo(pkg) {
         const cleanMember = (state.userProfile.memberCode || 'CX889901').replace(/[^A-Z0-9]/gi, '').toUpperCase();
         const cleanPkg = (pkg.code || 'NAP').replace(/[^A-Z0-9]/gi, '').toUpperCase();
-        return `GXANH ${cleanMember} ${cleanPkg}`;
+        return `GXANH${cleanMember}${cleanPkg}`.slice(0, 24);
       }
 
       function buildVietQrDeeplink(appId, amountVnd, memo) {
@@ -4387,7 +4388,6 @@
           `&ba=${ba}` +
           `&am=${amountVnd}` +
           `&tn=${encodeURIComponent(memo)}` +
-          `&bn=${encodeURIComponent(RECEIVING_BANK.accountName)}` +
           `&url=${encodeURIComponent(returnUrl)}`
         );
       }
@@ -4396,8 +4396,7 @@
         return (
           `https://img.vietqr.io/image/${RECEIVING_BANK.bankShort}-${RECEIVING_BANK.accountNo}-qr_only.png` +
           `?amount=${amountVnd}` +
-          `&addInfo=${encodeURIComponent(memo)}` +
-          `&accountName=${encodeURIComponent(RECEIVING_BANK.accountName)}`
+          `&addInfo=${encodeURIComponent(memo)}`
         );
       }
 
@@ -4416,19 +4415,68 @@
         showToast('Đã sao chép ' + label);
       }
 
-      function downloadVietQrQuick() {
+      async function downloadVietQrQuick() {
         const pkg = TOPUP_PKGS[state.topupPkgIdx] || TOPUP_PKGS[0];
         const memo = getTopupTransferMemo(pkg);
         const qrUrl = buildVietQrImageUrl(pkg.amt, memo);
-        const a = document.createElement('a');
-        a.href = qrUrl;
-        a.target = '_blank';
-        a.rel = 'noreferrer';
-        a.download = `VietQR-GXanh-${pkg.amt}.png`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        showToast('Đã mở ảnh mã QR - chọn Lưu về thư viện để quét trong App Bank');
+        try {
+          showToast('Đang tạo ảnh PNG mã QR...');
+          const res = await fetch(qrUrl);
+          const svgText = await res.text();
+          const svgBlob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+          const blobUrl = URL.createObjectURL(svgBlob);
+          const img = new Image();
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = blobUrl;
+          });
+          const canvas = document.createElement('canvas');
+          canvas.width = 960;
+          canvas.height = 1120;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#14532D';
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 36px sans-serif';
+          ctx.fillText('CHỢ XANH - CHUYỂN KHOẢN NAPAS 247', 480, 74);
+          ctx.fillStyle = '#111827';
+          ctx.font = '600 30px sans-serif';
+          ctx.fillText(`${RECEIVING_BANK.bankDisplay} - STK: ${RECEIVING_BANK.accountNo}`, 480, 122);
+          ctx.drawImage(img, 120, 156, 720, 720);
+          URL.revokeObjectURL(blobUrl);
+          ctx.fillStyle = '#15803D';
+          ctx.font = 'bold 38px sans-serif';
+          ctx.fillText(`Số tiền: ${vnd(pkg.amt)}`, 480, 944);
+          ctx.fillStyle = '#374151';
+          ctx.font = '600 28px sans-serif';
+          ctx.fillText(`Nội dung: ${memo}`, 480, 996);
+
+          const pngBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+          const fileName = `VietQR-TCB-${RECEIVING_BANK.accountNo}-${pkg.amt}.png`;
+          const pngFile = new File([pngBlob], fileName, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [pngFile] }) && isRealMobileHandset()) {
+            await navigator.share({
+              files: [pngFile],
+              title: 'Mã VietQR Chợ Xanh',
+            });
+            showToast('Chọn Lưu hình ảnh (Save Image) rồi mở App Bank quét ảnh');
+            return;
+          }
+          const dl = URL.createObjectURL(pngBlob);
+          const a = document.createElement('a');
+          a.href = dl;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(dl), 3000);
+          showToast('Đã tải ảnh PNG mã QR về máy');
+        } catch (err) {
+          window.open(qrUrl, '_blank', 'noopener,noreferrer');
+          showToast('Đã mở mã QR');
+        }
       }
 
       function isRealMobileHandset() {
@@ -4437,20 +4485,9 @@
         return isMobileUa && !inDesktopPreviewIframe;
       }
 
-      function launchBankAppDeeplink(forceRealLink) {
-        const bank = getSelectedBank();
-        const pkg = TOPUP_PKGS[state.topupPkgIdx] || TOPUP_PKGS[0];
-        const memo = getTopupTransferMemo(pkg);
-        const dlUrl = buildVietQrDeeplink(bank.id, pkg.amt, memo);
-
-        if (forceRealLink || isRealMobileHandset()) {
-          state.topupWaitingReturn = true;
-          renderSubScreen();
-          showToast(`Đang mở ${bank.appTitle}...`);
-          window.location.href = dlUrl;
-          return;
-        }
-        openBankSimulator();
+      function handleRealMobileLinkTap() {
+        state.topupWaitingReturn = true;
+        setTimeout(() => renderSubScreen(), 150);
       }
 
       function openBankSimulator() {
@@ -4697,20 +4734,32 @@
         if (step === 'pay') {
           setSubHeader('Chuyển khoản 1 chạm', null, false);
           const shownBanks = state.topupShowAllBanks ? VIETQR_BANKS : VIETQR_BANKS.slice(0, 8);
+          const dlUrl = buildVietQrDeeplink(bank.id, pkg.amt, memo);
+          const onMobileDevice = isRealMobileHandset();
           return `
             <div class="live-webhook-bar">
               <div style="display:flex;align-items:center;gap:8px;min-width:0">
                 <span class="live-dot"></span>
-                <span class="clamp-1" style="font-weight:500">Tự cộng +${totalCredit.toLocaleString('vi-VN')} điểm khi chuyển xong</span>
+                <span class="clamp-1" style="font-weight:500">Đích: Techcombank 28056668888 - ${vnd(pkg.amt)}</span>
               </div>
-              <button type="button" class="copy-inline-pill" onclick="state.topupStep='select'; state.topupQrActive=false; renderSubScreen()">Đổi gói</button>
+              <button type="button" class="copy-inline-pill" onclick="state.topupStep='select'; state.topupQrActive=false; renderSubScreen()">Tất cả gói</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 0">
+              <span style="font-size:11.5px;color:rgb(var(--c-fg-muted));flex-shrink:0">Mức test nhanh:</span>
+              ${TOPUP_PKGS.slice(0, 4)
+                .map((k, idx) => {
+                  const active = idx === state.topupPkgIdx;
+                  return `<button type="button" onclick="state.topupPkgIdx=${idx}; renderSubScreen()" style="height:30px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:500;flex-shrink:0;border:1px solid ${active ? 'rgb(var(--c-accent))' : 'rgb(var(--c-line)/0.28)'};background:${active ? 'rgb(var(--c-accent))' : '#ffffff'};color:${active ? '#ffffff' : 'rgb(var(--c-fg))'}">${vnd(k.amt)}</button>`;
+                })
+                .join('')}
             </div>
 
             ${
               state.topupWaitingReturn
                 ? `<div class="sub-card" style="background:#fffbeb;border-color:#f59e0b;gap:8px">
                      <div style="font-size:13px;font-weight:600;color:#92400e">Đã gửi lệnh mở ${bank.appTitle}</div>
-                     <div style="font-size:12px;color:#78350f">Sau khi bấm xác nhận chuyển trong App ${bank.name}, hệ thống tự cộng điểm. Nếu đang test mẫu, bấm nút dưới để giả lập Webhook tiền về:</div>
+                     <div style="font-size:12px;color:#78350f">Sau khi xác nhận chuyển trong App ${bank.name} tới Techcombank 28056668888, bấm nút dưới để test nhận Webhook cộng điểm:</div>
                      <button type="button" class="cta-main" style="height:40px" onclick="confirmTopupTransfer('${bank.name} (Deeplink)')">Giả lập Ngân hàng báo tiền đã về ✓</button>
                    </div>`
                 : ''
@@ -4720,8 +4769,8 @@
               <div class="sub-card">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                   <div style="min-width:0">
-                    <h2 style="margin:0;font-size:15.5px;font-weight:600">1. Chọn Ngân hàng mở App</h2>
-                    <div style="font-size:12px;color:rgb(var(--c-fg-muted));margin-top:2px">Điền sẵn STK, số tiền ${vnd(pkg.amt)} & nội dung</div>
+                    <h2 style="margin:0;font-size:15.5px;font-weight:600">1. Chọn App Ngân hàng của bạn</h2>
+                    <div style="font-size:12px;color:rgb(var(--c-fg-muted));margin-top:2px">Chuyển sang Techcombank 2805 666 8888</div>
                   </div>
                   <span class="service-tag" style="flex-shrink:0">1 chạm</span>
                 </div>
@@ -4752,17 +4801,38 @@
                   ${state.topupShowAllBanks ? 'Thu gọn danh sách ngân hàng ▲' : `Xem thêm ${VIETQR_BANKS.length - 8} ngân hàng khác ▼`}
                 </button>
 
+                ${
+                  bank.autofill
+                    ? `<div style="padding:9px 11px;border-radius:10px;background:#dcfce7;border:1px solid #86efac;color:#166534;font-size:12px;line-height:1.4">
+                         <strong>✓ Hỗ trợ nhảy thẳng màn chuyển tiền:</strong> ${bank.appTitle} sẽ tự điền sẵn <strong>Techcombank - 28056668888 - ${vnd(pkg.amt)}</strong>.
+                       </div>`
+                    : `<div style="padding:9px 11px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:12px;line-height:1.4">
+                         <strong>Lưu ý với ${bank.name}:</strong> App này chặn tự điền từ web ngoài (bấm vào chỉ mở trang chủ App). Hãy bấm <strong>Lưu ảnh QR (.PNG)</strong> trước → vào ${bank.name} chọn <strong>Quét QR → Chọn ảnh</strong> là điền đủ 100%.
+                       </div>`
+                }
+
                 <div style="display:flex;flex-direction:column;gap:8px;padding-top:2px">
-                  <button type="button" class="cta-main" style="background:${bank.color};height:48px" onclick="launchBankAppDeeplink(false)">
-                    Mở ${bank.appTitle} - Chuyển ${vnd(pkg.amt)}
-                  </button>
+                  ${
+                    onMobileDevice
+                      ? `<a
+                           href="${dlUrl}"
+                           onclick="handleRealMobileLinkTap()"
+                           class="cta-main"
+                           style="background:${bank.color};height:48px;text-decoration:none;display:flex;align-items:center;justify-content:center"
+                         >
+                           Mở ${bank.appTitle} - Chuyển ${vnd(pkg.amt)}
+                         </a>`
+                      : `<button type="button" class="cta-main" style="background:${bank.color};height:48px" onclick="openBankSimulator()">
+                           Mở ${bank.appTitle} - Chuyển ${vnd(pkg.amt)}
+                         </button>`
+                  }
 
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                    <button type="button" class="aisle-more" style="height:38px;justify-content:center;background:rgb(var(--c-accent-soft));color:rgb(var(--c-accent-text))" onclick="openBankSimulator()">
-                      Xem màn App Bank mẫu
+                    <button type="button" class="aisle-more" style="height:38px;justify-content:center;background:rgb(var(--c-accent-soft));color:rgb(var(--c-accent-text))" onclick="downloadVietQrQuick()">
+                      Lưu ảnh QR (.PNG)
                     </button>
-                    <button type="button" class="aisle-more" style="height:38px;justify-content:center" onclick="downloadVietQrQuick()">
-                      Lưu ảnh mã QR
+                    <button type="button" class="aisle-more" style="height:38px;justify-content:center" onclick="openBankSimulator()">
+                      Xem màn App mẫu
                     </button>
                   </div>
                 </div>
